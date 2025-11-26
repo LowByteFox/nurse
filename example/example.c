@@ -14,6 +14,7 @@ TEST(bar) {
 
 TEST(baz) {
     ASSERT_EQ("hello", "world");
+    ASSERT_EQ(1, 1);
 }
 
 SUITE(abc) {

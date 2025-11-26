@@ -83,40 +83,46 @@ __NURSE_LIST_OF_TYPES
     nurse_assert(__FILE__, __FUNCTION__, __LINE__, ((expr) == false), 1, \
     "%d is not false", expr)
 
-#define ASSERT_EQ(a, b) do {                                    \
-    bool res = __NURSE_ASSERT_CMP(a, b, EQ);                    \
-    nurse_assert(__FILE__, __FUNCTION__, __LINE__, res, 5,      \
-    "'", __NURSE_FMT(a), "' != '", __NURSE_FMT(b), "'",a , b);  \
+#define ASSERT_EQ(a, b) do {                                \
+    bool res = __NURSE_ASSERT_CMP(a, b, EQ);                \
+    const char *fmt = __NURSE_FMT(a);                       \
+    nurse_assert(__FILE__, __FUNCTION__, __LINE__, res, 5,  \
+    "'", fmt, "' != '", fmt, "'",a , b);                    \
 } while (0)
 
-#define ASSERT_NE(a, b) do {                                    \
-    bool res = __NURSE_ASSERT_CMP(a, b, NE);                    \
-    nurse_assert(__FILE__, __FUNCTION__, __LINE__, res, 5,      \
-    "'", __NURSE_FMT(a), "' == '", __NURSE_FMT(b), "'",a , b);  \
+#define ASSERT_NE(a, b) do {                                \
+    bool res = __NURSE_ASSERT_CMP(a, b, EQ);                \
+    const char *fmt = __NURSE_FMT(a);                       \
+    nurse_assert(__FILE__, __FUNCTION__, __LINE__, res, 5,  \
+    "'", fmt, "' == '", fmt, "'",a , b);                    \
 } while (0)
 
-#define ASSERT_LT(a, b) do {                                    \
-    bool res = __NURSE_ASSERT_CMP(a, b, LT);                    \
-    nurse_assert(__FILE__, __FUNCTION__, __LINE__, res, 5,      \
-    "'", __NURSE_FMT(a), "' > '", __NURSE_FMT(b), "'",a , b);   \
+#define ASSERT_LT(a, b) do {                                \
+    bool res = __NURSE_ASSERT_CMP(a, b, EQ);                \
+    const char *fmt = __NURSE_FMT(a);                       \
+    nurse_assert(__FILE__, __FUNCTION__, __LINE__, res, 5,  \
+    "'", fmt, "' > '", fmt, "'",a , b);                     \
 } while (0)
 
-#define ASSERT_LE(a, b) do {                                    \
-    bool res = __NURSE_ASSERT_CMP(a, b, LE);                    \
-    nurse_assert(__FILE__, __FUNCTION__, __LINE__, res, 5,      \
-    "'", __NURSE_FMT(a), "' >= '", __NURSE_FMT(b), "'",a , b);  \
+#define ASSERT_LE(a, b) do {                                \
+    bool res = __NURSE_ASSERT_CMP(a, b, EQ);                \
+    const char *fmt = __NURSE_FMT(a);                       \
+    nurse_assert(__FILE__, __FUNCTION__, __LINE__, res, 5,  \
+    "'", fmt, "' >= '", fmt, "'",a , b);                    \
 } while (0)
 
-#define ASSERT_GT(a, b) do {                                    \
-    bool res = __NURSE_ASSERT_CMP(a, b, GT);                    \
-    nurse_assert(__FILE__, __FUNCTION__, __LINE__, res, 5,      \
-    "'", __NURSE_FMT(a), "' < '", __NURSE_FMT(b), "'",a , b);   \
+#define ASSERT_GT(a, b) do {                                \
+    bool res = __NURSE_ASSERT_CMP(a, b, EQ);                \
+    const char *fmt = __NURSE_FMT(a);                       \
+    nurse_assert(__FILE__, __FUNCTION__, __LINE__, res, 5,  \
+    "'", fmt, "' < '", fmt, "'",a , b);                     \
 } while (0)
 
-#define ASSERT_GE(a, b) do {                                    \
-    bool res = __NURSE_ASSERT_CMP(a, b, GE);                    \
-    nurse_assert(__FILE__, __FUNCTION__, __LINE__, res, 5,      \
-    "'", __NURSE_FMT(a), "' <= '", __NURSE_FMT(b), "'",a , b);  \
+#define ASSERT_GE(a, b) do {                                \
+    bool res = __NURSE_ASSERT_CMP(a, b, EQ);                \
+    const char *fmt = __NURSE_FMT(a);                       \
+    nurse_assert(__FILE__, __FUNCTION__, __LINE__, res, 5,  \
+    "'", fmt, "' <= '", fmt, "'",a , b);                    \
 } while (0)
 
 // #define ASSERT_MEM_EQ(a, b, n)
