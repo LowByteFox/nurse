@@ -1,4 +1,5 @@
 #include "runner.h"
+#include "signal.h"
 #include "ui.h"
 #include <nurse.h>
 #include <stdio.h>
@@ -24,9 +25,9 @@ void nurse_ui_handle_suite(const char *name)
 void nurse_ui_handle_result(struct nurse_ctx *ctx, const char *name,
     struct runner *runner)
 {
-    int status = WEXITSTATUS(runner->result);
+    int status = get_status(runner->result);
     int max_width = UI_WIDTH - 8;
-    int max_len = max_width - 1 - (status == 0 ? 3 /* ok */ : 5 /* fail */);
+    int max_len = max_width - 1 - (status == OK ? 3 /* ok */ : 5 /* fail */);
     int len = strlen(name);
 
     printf("    ");
@@ -38,7 +39,7 @@ void nurse_ui_handle_result(struct nurse_ctx *ctx, const char *name,
         for (int i = 0; i < max_len - len; i++) putchar('.');
     }
 
-    if (status == 0) {
+    if (status == OK) {
         printf(" \e[32;1mok\e[0m |\n");
     } else {
         printf(" \e[31;1mfail\e[0m |\n");

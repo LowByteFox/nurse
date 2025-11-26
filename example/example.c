@@ -7,12 +7,13 @@ TEST(foo) {
     printf("Hello, World!\n");
 }
 
-TEST(bar) {}
-
-TEST(baz) {
-    printf("uwu\n");
+TEST(bar) {
     fprintf(stderr, "owo\n");
     exit(1);
+}
+
+TEST(baz) {
+    ASSERT_EQ("hello", "world");
 }
 
 SUITE(abc) {

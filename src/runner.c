@@ -1,6 +1,7 @@
 #include <nurse.h>
 #include "runner.h"
 #include "buffer.h"
+#include "signal.h"
 #include "ui.h"
 
 #include <stdlib.h>
@@ -47,9 +48,9 @@ void nurse_run_test(struct nurse_ctx *ctx, const char *name,
 
     nurse_ui_handle_result(ctx, name, &runner);
 
-    int status = WEXITSTATUS(runner.result);
+    int status = get_status(runner.result);
 
-    if (status != 0) {
+    if (status != OK) {
         ctx->failed = 1;
         ctx->tests_failed++;
     }
