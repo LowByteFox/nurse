@@ -17,6 +17,10 @@ TEST(baz) {
     ASSERT_EQ(1, 1);
 }
 
+TEST(spam) {
+    ASSERT_NE(1, 2);
+}
+
 SUITE(abc) {
     RUN_TEST(foo);
     RUN_TEST(baz);
@@ -26,4 +30,5 @@ SUITE(abc) {
 SUITE(fish) {
     RUN_TEST(foo);
     RUN_TEST(bar);
+    RUN_TEST(spam);
 }
